@@ -4,11 +4,12 @@ import { HourImage } from '../components/HourImage'
 import { Picture } from '../components/Picture'
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
-import { findProduct, type Product } from '../data/products'
+import { findProduct, formatPrice, products, type Product } from '../data/products'
 import { DEFAULT_MINUTE, getHour, setHour } from '../lib/hour'
 import { Link } from '../lib/router'
 
-const preview = ['meridian-coat', 'still-jacket', 'nocturne-bag', 'veil-boot'].map((s) => findProduct(s) as Product)
+const preview = ['still-jacket', 'nocturne-bag', 'drape-shirt', 'arc-trousers'].map((s) => findProduct(s) as Product)
+const scents = products.filter((p) => p.category === 'Fragrance')
 let opened = false
 
 /** On a first visit the light falls from 17:00 to the resting hour, which also shows what the control does. */
@@ -41,7 +42,7 @@ export function Home() {
   return (
     <>
       <section className="hero night" aria-labelledby="hero-title">
-        <HourImage id="hero" alt="A figure in a floor-length navy coat stands alone in a vast concrete hall" focus={[0.8, 0.55]} />
+        <HourImage id="coat-wide" alt="The Meridian Coat stands upright and empty in cold evening light" focus={[0.78, 0.35]} />
         <div className="hero-copy">
           <h1 id="hero-title" tabIndex={-1}>Silence has <em>presence.</em></h1>
           <p>Blue Hour, collection No. 01. Clothing for the short time between daylight and darkness.</p>
@@ -51,34 +52,53 @@ export function Home() {
       </section>
 
       <section className="statement ground">
-        <p>Six pieces in wool, silk, leather and silver. Soft cloth is given a hard edge, then left alone, so the shape does the talking.</p>
+        <p>A coat with no one in it can still fill a room. Blue Hour is six pieces to wear and three scents, each cut back until only the shape speaks.</p>
       </section>
 
       <section className="preview ground" aria-labelledby="preview-title">
         <div className="section-head">
           <h2 id="preview-title">The collection</h2>
-          <Link to="/collection/" className="arrow-link">See all six pieces</Link>
+          <Link to="/collection/" className="arrow-link">See all nine pieces</Link>
         </div>
         <div className="preview-grid">
           {preview.map((p) => <ProductCard key={p.slug} product={p} sizes="(max-width: 700px) 92vw, 46vw" />)}
         </div>
       </section>
 
+      <section className="scents night" aria-labelledby="scents-title">
+        <div className="scents-head">
+          <h2 id="scents-title">Three scents for one evening</h2>
+          <p>Glacial for the last light, Blue Hour for the middle, Nocturne for after.</p>
+        </div>
+        <ul>
+          {scents.map((p) => (
+            <li key={p.slug}>
+              <Link to={`/collection/${p.slug}/`}>
+                <Picture id={p.studio} alt={p.alt} sizes="(max-width: 700px) 78vw, 34vw" />
+                <h3>{p.name}</h3>
+                <p>{p.materials.join(', ')}</p>
+                <p>{formatPrice(p.price)}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="edit night" aria-labelledby="edit-title">
-        <Reveal className="edit-wide"><Picture id="walk" alt="A figure in a navy coat walks away down a long concrete colonnade" sizes="100vw" /></Reveal>
+        <Reveal className="edit-wide"><Picture id="boot-wide" alt="The Veil Boot standing in deep blue light" sizes="100vw" /></Reveal>
         <div className="edit-body">
           <div className="edit-copy">
             <h2 id="edit-title">One evening, nine frames</h2>
             <p>The lookbook begins at five o’clock and ends at six. Walk through it at your own pace and watch the light leave.</p>
             <Link to="/lookbook/" className="button">Open the lookbook</Link>
           </div>
-          <Reveal className="edit-a"><Picture id="drape-look" alt="Model in the Drape Shirt in profile, silk caught in movement" sizes="(max-width: 700px) 60vw, 34vw" /></Reveal>
-          <Reveal className="edit-b"><Picture id="arc-look" alt="The Arc Trousers on concrete steps" sizes="(max-width: 700px) 44vw, 22vw" /></Reveal>
+          <Reveal className="edit-a"><Picture id="shirt-detail" alt="Silk falling in folds across the Drape Shirt" sizes="(max-width: 700px) 60vw, 34vw" /></Reveal>
+          <Reveal className="edit-b"><Picture id="nocturne-bag-late" alt="The Nocturne Bag after dark" sizes="(max-width: 700px) 44vw, 22vw" /></Reveal>
         </div>
       </section>
 
       <section className="intro ground" aria-labelledby="intro-title">
-        <Reveal className="intro-image"><Picture id="hall" alt="A length of white silk hangs in an empty concrete hall" sizes="(max-width: 900px) 100vw, 58vw" /></Reveal>
+        <Reveal className="intro-image"><Picture id="jacket-wide" alt="The Still Jacket suspended against a bare blue-grey wall" sizes="(max-width: 900px) 100vw, 58vw" /></Reveal>
         <div className="intro-copy">
           <h2 id="intro-title">Built like a room, worn like a shadow</h2>
           <p>OREVANE starts with architecture: a wall, an opening, and the light that comes through. Each piece is cut to hold one clear line, and everything that would interrupt it is taken away.</p>

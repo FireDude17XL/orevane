@@ -12,7 +12,7 @@ export function Collection() {
     <div className="collection ground">
       <header className="collection-head">
         <h1 tabIndex={-1}>Blue Hour</h1>
-        <p>Collection No. 01. Move the hour to see each piece in the studio by day, and worn after dark.</p>
+        <p>Collection No. 01. Move the hour to see every piece by day and after dark.</p>
         <HourControl />
       </header>
       <div className="filters" role="group" aria-label="Filter by category">

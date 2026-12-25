@@ -5,7 +5,7 @@ import { open } from './browser.mjs'
 let site
 before(async () => { site = await open() })
 after(() => site.close())
-const routes = ['', 'collection/', 'collection/still-jacket/', 'collection/nocturne-bag/', 'lookbook/', 'maison/']
+const routes = ['', 'collection/', 'collection/still-jacket/', 'collection/nocturne-bag/', 'collection/cologne-glacial/', 'lookbook/', 'maison/']
 
 for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
   test(`${width}px: no overflow, broken images, tiny controls or console errors`, async () => {

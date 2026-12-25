@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { findProduct, formatPrice } from '../data/products'
-import { bagCount, MAX_QTY, removeLine, setQty, subtotal, useBag } from '../lib/bag'
+import { bagCount, MAX_QTY, type Line, removeLine, setQty, subtotal, useBag } from '../lib/bag'
 import { Link } from '../lib/router'
 import { Dialog } from './Dialog'
 import { Emblem } from './Logo'
 import { Picture } from './Picture'
+
+const describe = ({ colour, size }: Line) => [colour, /^\d+$/.test(size) ? `size ${size}` : size.replace('One', 'one')].filter(Boolean).join(', ')
 
 export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
   const lines = useBag()
@@ -38,8 +40,8 @@ export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </Link>
                   <div>
                     <Link to={`/collection/${p.slug}/`} onClick={close} className="bag-name">{p.name}</Link>
-                    <p className="bag-options">{l.colour}, {l.size === 'One size' ? 'one size' : `size ${l.size}`}</p>
-                    <div className="qty" role="group" aria-label={`Quantity of ${p.name}, ${l.colour}, ${l.size}`}>
+                    <p className="bag-options">{describe(l)}</p>
+                    <div className="qty" role="group" aria-label={`Quantity of ${p.name}, ${describe(l)}`}>
                       <button aria-label="One fewer" disabled={l.qty <= 1} onClick={() => setQty(l, l.qty - 1)}>−</button>
                       <span>{l.qty}</span>
                       <button aria-label="One more" disabled={l.qty >= MAX_QTY} onClick={() => setQty(l, l.qty + 1)}>+</button>
@@ -47,7 +49,7 @@ export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </div>
                   <div className="bag-end">
                     <p>{formatPrice(p.price * l.qty)}</p>
-                    <button className="text-button" aria-label={`Remove ${p.name}, ${l.colour}, ${l.size}`} onClick={() => removeLine(l)}>Remove</button>
+                    <button className="text-button" aria-label={`Remove ${p.name}, ${describe(l)}`} onClick={() => removeLine(l)}>Remove</button>
                   </div>
                 </li>
               )

@@ -6,7 +6,7 @@ import { addToBag } from '../lib/bag'
 import { Link } from '../lib/router'
 
 export function ProductPage({ product: p, onAdded }: { product: Product; onAdded: () => void }) {
-  const [colour, setColour] = useState(p.colours[0].name)
+  const [colour, setColour] = useState(p.colours[0]?.name ?? '')
   const [size, setSize] = useState(p.sizes.length === 1 ? p.sizes[0] : '')
   const [missing, setMissing] = useState(false)
   const sizeRef = useRef<HTMLFieldSetElement>(null)
@@ -27,8 +27,9 @@ export function ProductPage({ product: p, onAdded }: { product: Product; onAdded
     <div className="ground">
       <article className="product">
         <div className="product-images">
-          <Picture id={p.studio} alt={p.studioAlt} sizes="(max-width: 900px) 100vw, 58vw" eager />
-          <Picture id={p.look} alt={p.lookAlt} sizes="(max-width: 900px) 100vw, 58vw" />
+          <Picture id={p.studio} alt={p.alt} sizes="(max-width: 900px) 100vw, 58vw" eager />
+          <Picture id={p.late} alt={`${p.name} after dark`} sizes="(max-width: 1000px) 88vw, 58vw" />
+          {p.detail && <Picture id={p.detail} alt={p.detailAlt ?? ''} sizes="(max-width: 1000px) 88vw, 58vw" />}
         </div>
         <div className="product-info">
           <div className="product-sticky">
@@ -37,7 +38,7 @@ export function ProductPage({ product: p, onAdded }: { product: Product; onAdded
             <p className="price">{formatPrice(p.price)}</p>
             <p className="product-text">{p.description}</p>
 
-            <fieldset className="colours">
+            {p.colours.length > 0 && <fieldset className="colours">
               <legend>Color: {colour}</legend>
               {p.colours.map((c) => (
                 <label key={c.name} title={c.name}>
@@ -46,7 +47,7 @@ export function ProductPage({ product: p, onAdded }: { product: Product; onAdded
                 </label>
               ))}
               {colour !== p.colours[0].name && <p className="note" role="status">Photographed in {p.colours[0].name}.</p>}
-            </fieldset>
+            </fieldset>}
 
             {p.sizes.length > 1 ? (
               <fieldset className="sizes" ref={sizeRef} aria-describedby={missing ? 'size-error' : undefined}>
@@ -59,17 +60,17 @@ export function ProductPage({ product: p, onAdded }: { product: Product; onAdded
                 ))}
                 {missing && <p className="note error" id="size-error" role="alert">Choose a size to add this piece.</p>}
               </fieldset>
-            ) : <p className="one-size">One size</p>}
+            ) : <p className="one-size">{p.sizes[0]}</p>}
 
             <button className="button button-full" onClick={add}>Add to bag</button>
             <p className="note">A fictional piece. Nothing is sold or shipped.</p>
 
             <details open>
-              <summary>Materials</summary>
+              <summary>{p.category === 'Fragrance' ? 'Notes' : 'Materials'}</summary>
               <ul>{p.materials.map((m) => <li key={m}>{m}</li>)}</ul>
             </details>
             <details>
-              <summary>{p.category === 'Leather goods' ? 'Dimensions' : 'Fit'}</summary>
+              <summary>{p.category === 'Leather goods' ? 'Dimensions' : p.category === 'Fragrance' ? 'The bottle' : 'Fit'}</summary>
               <p>{p.fit}</p>
             </details>
           </div>
@@ -78,7 +79,7 @@ export function ProductPage({ product: p, onAdded }: { product: Product; onAdded
       <section className="next" aria-labelledby="next-title">
         <div className="section-head">
           <h2 id="next-title">Also in Blue Hour</h2>
-          <Link to="/collection/" className="arrow-link">See all six pieces</Link>
+          <Link to="/collection/" className="arrow-link">See all nine pieces</Link>
         </div>
         <div className="grid grid-3">
           {next.map((n) => <ProductCard key={n.slug} product={n} sizes="(max-width: 700px) 46vw, 31vw" />)}

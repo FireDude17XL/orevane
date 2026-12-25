@@ -1,164 +1,208 @@
 {
-  "hero": {
-    "width": 1536,
-    "height": 1024,
+  "arc-trousers-late": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      768,
-      1536
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "walk": {
-    "width": 1536,
-    "height": 1024,
+  "arc-trousers-studio": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      768,
-      1536
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "hall": {
-    "width": 1536,
-    "height": 1024,
+  "boot-wide": {
+    "width": 2103,
+    "height": 1402,
     "widths": [
-      768,
-      1536
-    ],
-    "placeholder": true
+      900,
+      1500,
+      2103
+    ]
   },
-  "meridian-studio": {
-    "width": 1024,
-    "height": 1536,
+  "coat-detail": {
+    "width": 600,
+    "height": 750,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      600
+    ]
   },
-  "still-studio": {
-    "width": 1024,
-    "height": 1536,
+  "coat-wide": {
+    "width": 2103,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      900,
+      1500,
+      2103
+    ]
   },
-  "nocturne-studio": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-blue-hour-late": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "drape-studio": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-blue-hour-studio": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "arc-studio": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-glacial-late": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "veil-studio": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-glacial-studio": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "meridian-look": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-nocturne-late": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "still-look": {
-    "width": 1024,
-    "height": 1536,
+  "cologne-nocturne-studio": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "nocturne-look": {
-    "width": 1024,
-    "height": 1536,
+  "drape-shirt-late": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "drape-look": {
-    "width": 1024,
-    "height": 1536,
+  "drape-shirt-studio": {
+    "width": 1122,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      560,
+      1122
+    ]
   },
-  "arc-look": {
-    "width": 1024,
-    "height": 1536,
+  "jacket-wide": {
+    "width": 2103,
+    "height": 1402,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
-  },
-  "veil-look": {
-    "width": 1024,
-    "height": 1536,
-    "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
-  },
-  "wool": {
-    "width": 1024,
-    "height": 1024,
-    "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      900,
+      1500,
+      2103
+    ]
   },
   "leather": {
-    "width": 1024,
-    "height": 1024,
+    "width": 580,
+    "height": 580,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      580
+    ]
+  },
+  "meridian-coat-late": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "meridian-coat-studio": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "nocturne-bag-late": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "nocturne-bag-studio": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "shirt-detail": {
+    "width": 680,
+    "height": 850,
+    "widths": [
+      680
+    ]
   },
   "silk": {
-    "width": 1024,
-    "height": 1024,
+    "width": 400,
+    "height": 400,
     "widths": [
-      480,
-      1024
-    ],
-    "placeholder": true
+      400
+    ]
+  },
+  "still-jacket-late": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "still-jacket-studio": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "veil-boot-late": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "veil-boot-studio": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      560,
+      1122
+    ]
+  },
+  "wool": {
+    "width": 420,
+    "height": 420,
+    "widths": [
+      420
+    ]
   }
 }

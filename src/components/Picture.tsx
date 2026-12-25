@@ -7,7 +7,7 @@ export function Picture({ id, alt, sizes, eager, className }: Props) {
   return (
     <img
       className={className}
-      src={shotUrl(id, s.widths[1])}
+      src={shotUrl(id, s.width)}
       srcSet={s.widths.map((w) => `${shotUrl(id, w)} ${w}w`).join(', ')}
       sizes={sizes}
       width={s.width}

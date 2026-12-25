@@ -15,19 +15,19 @@ const fonts = ['bodoni-moda-latin-opsz-normal', 'jost-latin-wght-normal'].map((n
 }).join('')
 const source = await readFile(path.join(root, 'src/data/products.ts'), 'utf8')
 const products = [...source.matchAll(/slug: '([^']+)', name: '([^']+)'[\s\S]*?line: '([^']+)'/g)]
-if (products.length !== 6) throw new Error(`Expected 6 products, found ${products.length}`)
+if (products.length !== 9) throw new Error(`Expected 9 products, found ${products.length}`)
 
 const routes = [
-  ['', 'OREVANE | Silence has presence', null, 'hero'],
-  ['collection', 'Blue Hour collection | OREVANE', 'Six pieces in wool, silk, leather and silver. A fictional luxury fashion concept.'],
-  ['maison', 'Maison | OREVANE', 'A fictional house designing for the hour between daylight and darkness.', 'hall'],
-  ['lookbook', 'Lookbook | OREVANE', 'Blue Hour in nine frames, from five o’clock to six.', 'hero'],
+  ['', 'OREVANE | Silence has presence', null, 'coat-wide'],
+  ['collection', 'Blue Hour collection | OREVANE', 'Tailoring, leather goods and fragrance. A fictional luxury fashion concept.'],
+  ['maison', 'Maison | OREVANE', 'A fictional house designing for the hour between daylight and darkness.', 'jacket-wide'],
+  ['lookbook', 'Lookbook | OREVANE', 'Blue Hour in nine frames, from five o’clock to six.'],
   ...products.map(([, slug, name, line]) => [`collection/${slug}`, `${name} | OREVANE`, `${line} A fictional piece from OREVANE No. 01, Blue Hour.`]),
 ]
 const page = (title, description, preload) => {
   let out = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
   if (description) out = out.replace(/(name="description" content=")[^"]*/, `$1${description}`)
-  const link = preload ? `<link rel="preload" as="image" type="image/webp" href="${base}images/${preload}-1536.webp" imagesrcset="${base}images/${preload}-768.webp 768w, ${base}images/${preload}-1536.webp 1536w" imagesizes="100vw" fetchpriority="high" />` : ''
+  const link = preload ? `<link rel="preload" as="image" type="image/webp" href="${base}images/${preload}-2103.webp" imagesrcset="${[900, 1500, 2103].map((w) => `${base}images/${preload}-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high" />` : ''
   return out.replace('<!--head-->', fonts + link)
 }
 await Promise.all(routes.map(async ([route, title, description, preload]) => {

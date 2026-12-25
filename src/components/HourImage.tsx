@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { shotUrl, type ShotId } from '../data/images'
+import { shot, shotUrl, type ShotId } from '../data/images'
 import { getHour, useHour } from '../lib/hour'
 import { Picture } from './Picture'
 
@@ -136,7 +136,7 @@ export function HourImage({ id, alt, focus = [0.5, 0.5] }: Props) {
     img.onload = () => {
       if (live) engine.current = start(canvas, img, [fx, fy], () => canvas.classList.add('is-ready'))
     }
-    img.src = shotUrl(id, 1536)
+    img.src = shotUrl(id, shot(id).width)
     return () => {
       live = false
       engine.current?.stop()

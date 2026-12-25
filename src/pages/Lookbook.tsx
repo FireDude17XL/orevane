@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Picture } from '../components/Picture'
 import { frames } from '../data/lookbook'
-import { shot } from '../data/images'
 import { findProduct } from '../data/products'
 import { Link } from '../lib/router'
 
@@ -28,9 +27,9 @@ export function Lookbook() {
   }, [at, go])
 
   const f = frames[at]
-  const piece = f.slug ? findProduct(f.slug) : undefined
+  const piece = findProduct(f.slug)
   return (
-    <section className="lookbook night" aria-labelledby="look-title" style={{ '--late': at / (frames.length - 1) } as React.CSSProperties}>
+    <section className="lookbook night" aria-labelledby="look-title" style={{ '--walk': at / (frames.length - 1) } as React.CSSProperties}>
       <h1 id="look-title" className="visually-hidden" tabIndex={-1}>Blue Hour lookbook</h1>
       <div className="look-stage"
         onPointerDown={(e) => { down.current = e.clientX }}
@@ -42,8 +41,9 @@ export function Lookbook() {
           if (Math.abs(dx) > 45) go(at + (dx < 0 ? 1 : -1))
         }}>
         {frames.map((x, i) => i <= seen && (
-          <div key={x.shot} className={`look-frame ${i === at ? 'is-on' : ''} is-${shot(x.shot).width > shot(x.shot).height ? 'wide' : 'tall'}`} aria-hidden={i !== at}>
-            <Picture id={x.shot} alt={x.alt} sizes="(max-width: 900px) 100vw, 66vw" eager={i < 2} />
+          <div key={x.shot} className={`look-frame ${i === at ? 'is-on' : ''}`} aria-hidden={i !== at} style={{ '--focus': x.focus ?? '50% 60%' } as React.CSSProperties}>
+            <Picture id={x.shot} alt={findProduct(x.slug)?.alt ?? ''} sizes="(max-width: 1000px) 100vw, 66vw" eager={i < 2} />
+            {x.over && <span style={{ opacity: x.amount }}><Picture id={x.over} alt="" sizes="(max-width: 1000px) 100vw, 66vw" eager={i < 2} /></span>}
           </div>
         ))}
       </div>
@@ -52,7 +52,7 @@ export function Lookbook() {
           <p className="look-time">{f.time}</p>
           <p className="look-text">{f.text}</p>
         </div>
-        <p className="look-piece">{piece ? <Link className="arrow-link" to={`/collection/${piece.slug}/`}>{piece.name}</Link> : 'Blue Hour, No. 01'}</p>
+        <p className="look-piece">{piece && <Link className="arrow-link" to={`/collection/${piece.slug}/`}>{piece.name}</Link>}</p>
       </div>
       <div className="look-controls">
         <button className="text-button" onClick={() => go(at - 1)} disabled={at === 0}>Earlier</button>

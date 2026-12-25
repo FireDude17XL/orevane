@@ -1,18 +1,16 @@
 import { formatPrice, type Product } from '../data/products'
-import { isLate, useHour } from '../lib/hour'
 import { Link } from '../lib/router'
 import { Picture } from './Picture'
 import { Reveal } from './Reveal'
 
-/** Two photographs of one piece: studio by day, worn after dark. Hover shows the other. */
+/** One photograph in two lights. The hour sets the mix; hover shows the opposite. */
 export function ProductCard({ product: p, sizes, eager }: { product: Product; sizes: string; eager?: boolean }) {
-  const late = isLate(useHour())
   return (
     <Link to={`/collection/${p.slug}/`} className="card">
       <Reveal>
-        <div className={`card-frame ${late ? 'is-late' : ''}`}>
-          <Picture id={p.studio} alt={p.studioAlt} sizes={sizes} eager={eager} />
-          <Picture id={p.look} alt="" sizes={sizes} className="card-look" />
+        <div className="card-frame">
+          <Picture id={p.studio} alt={p.alt} sizes={sizes} eager={eager} />
+          <Picture id={p.late} alt="" sizes={sizes} className="card-late" />
         </div>
       </Reveal>
       <div className="card-text">

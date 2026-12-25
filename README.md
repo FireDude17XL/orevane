@@ -1,12 +1,12 @@
 # OREVANE
 
-*Silence has presence.* A concept website for a fictional luxury fashion house and its first collection, No. 01, Blue Hour.
+*Silence has presence.* A concept website for a fictional luxury fashion house and its first collection, No. 01, Blue Hour: six garments and accessories, and three scents.
 
 OREVANE is not a real company. Nothing is for sale, and the site takes no orders, payments or personal data.
 
 ## The idea: set the hour
 
-One control moves the site from 17:00 to 18:00. It relights the opening photograph in real time (a small WebGL shader reads the picture's tones as relief and moves one light across it), takes every gallery from frost to midnight, and swaps each product from its studio photograph to its after-dark one. The hour is remembered between visits. Without WebGL the photograph is shown as it is.
+One control moves the site from 17:00 to 18:00. It relights the opening photograph in real time (a small WebGL shader reads the picture's tones as relief and moves one light across it), takes every gallery from frost to midnight, and carries each product photograph from daylight into the dark. The hour is remembered between visits. Without WebGL the photograph is shown as it is.
 
 ## Run it
 
@@ -49,7 +49,8 @@ The base path comes from Pages itself. To build for another path locally, set `B
 
 ## Imagery and credits
 
-- Shots are defined in `src/data/shots.json`, and the prompts are in `IMAGE-PROMPTS.md`. Any shot without an original in `source-images` uses a generated tonal placeholder and is marked `"placeholder": true` in `src/data/images.json`. **All 18 are currently placeholders.**
-- To replace one, save it as `source-images/<shot>.png` (or jpg, webp) and run `npm run images`. Originals are not committed; the optimized files are.
-- The wordmark and emblem were drawn for this project (`src/components/Logo.tsx`).
+- The nine product photographs and the logo reference are original, AI-generated concepts supplied by the project owner. They show fictional products and no people. They are in `source-images`.
+- `npm run images` derives everything else from those nine: the after-dark versions are relit in code, the wide images extend the plain studio backdrop sideways, and the close-ups are crops. The after-dark and wide images are therefore conceptual, not separate photographs.
+- Products are photographed in one color. Choosing another shows a note saying so.
+- The monogram and wordmark are redrawn as vectors from the logo reference (`src/components/Logo.tsx`). The marks on the perfume bottles are part of the photographs and differ slightly.
 - Bodoni Moda and Jost are self-hosted from Fontsource under the SIL Open Font License 1.1.

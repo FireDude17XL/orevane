@@ -9,11 +9,14 @@ const store = createStore<number>('orevane:hour', DEFAULT_MINUTE, (raw) => (type
 export type Phase = 'light' | 'dusk' | 'blue' | 'dark'
 export const phaseOf = (m: number): Phase => (m < 22 ? 'light' : m < 38 ? 'dusk' : m < 52 ? 'blue' : 'dark')
 export const phaseName: Record<Phase, string> = { light: 'Last light', dusk: 'Dusk', blue: 'Blue hour', dark: 'Dark' }
-export const isLate = (m: number) => m >= 38
 export const clock = (m: number) => (Math.round(m) >= 60 ? '18:00' : `17:${String(Math.round(m)).padStart(2, '0')}`)
 
 function apply() {
-  document.documentElement.dataset.phase = phaseOf(store.get())
+  const minute = store.get()
+  const t = Math.min(1, Math.max(0, (minute - 14) / 32))
+  document.documentElement.dataset.phase = phaseOf(minute)
+  // How far each product photograph has crossed into its after-dark version.
+  document.documentElement.style.setProperty('--late', String(t * t * (3 - 2 * t)))
 }
 store.subscribe(apply)
 apply()

@@ -10,7 +10,7 @@ test('filters narrow the collection and live in the URL', async () => {
   const p = await site.page()
   await p.goto(`${site.origin}collection/`)
   const cards = p.locator('.collection .card')
-  for (const [name, n] of [['Outerwear', 1], ['Tailoring', 1], ['Leather goods', 1], ['Ready-to-wear', 2], ['Footwear', 1], ['All', 6]]) {
+  for (const [name, n] of [['Outerwear', 1], ['Tailoring', 1], ['Leather goods', 1], ['Ready-to-wear', 2], ['Footwear', 1], ['Fragrance', 3], ['All', 9]]) {
     await p.locator('.filters').getByRole('button', { name }).click()
     assert.equal(await cards.count(), n, name)
   }
@@ -31,7 +31,7 @@ test('every internal link leads to a real page', async () => {
     assert.notEqual(await p.locator('main h1').innerText(), 'This room is empty', url)
     queue.push(...(await p.locator('a[href]').evaluateAll((as) => as.map((a) => a.href.split('#')[0]))))
   }
-  assert.equal([...seen].filter((u) => !u.includes('?')).length, 10)
+  assert.equal([...seen].filter((u) => !u.includes('?')).length, 13)
   assert.deepEqual(p.problems, [])
 })
 
@@ -88,7 +88,7 @@ test('the hour relights the site and is remembered', async () => {
   await p.keyboard.press('End')
   assert.equal(await phase(), 'dark')
   assert.equal(await p.getByRole('slider').getAttribute('aria-valuetext'), '18:00, Dark')
-  assert.equal(await p.locator('.card-look').first().evaluate(async (e) => { await new Promise((r) => setTimeout(r, 100)); return getComputedStyle(e).opacity }), '1')
+  assert.equal(await p.locator('.card-late').first().evaluate(async (e) => { await new Promise((r) => setTimeout(r, 100)); return getComputedStyle(e).opacity }), '1')
   await p.reload()
   assert.equal(await phase(), 'dark')
 })

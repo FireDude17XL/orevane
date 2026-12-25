@@ -8,7 +8,7 @@ function parse(raw: unknown): Line[] {
   if (!Array.isArray(raw)) return []
   return raw.filter((l): l is Line => {
     const p = findProduct(l?.slug)
-    return !!p && p.colours.some((c) => c.name === l.colour) && p.sizes.includes(l.size) &&
+    return !!p && (p.colours.length ? p.colours.some((c) => c.name === l.colour) : l.colour === '') && p.sizes.includes(l.size) &&
       Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= MAX_QTY
   })
 }
