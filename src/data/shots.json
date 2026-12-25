@@ -1,0 +1,8 @@
+{
+  "hero": "landscape", "walk": "landscape", "hall": "landscape",
+  "meridian-studio": "portrait", "still-studio": "portrait", "nocturne-studio": "portrait",
+  "drape-studio": "portrait", "arc-studio": "portrait", "veil-studio": "portrait",
+  "meridian-look": "portrait", "still-look": "portrait", "nocturne-look": "portrait",
+  "drape-look": "portrait", "arc-look": "portrait", "veil-look": "portrait",
+  "wool": "square", "leather": "square", "silk": "square"
+}

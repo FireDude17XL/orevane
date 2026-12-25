@@ -1,0 +1,164 @@
+{
+  "hero": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1536
+    ],
+    "placeholder": true
+  },
+  "walk": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1536
+    ],
+    "placeholder": true
+  },
+  "hall": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      768,
+      1536
+    ],
+    "placeholder": true
+  },
+  "meridian-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "still-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "nocturne-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "drape-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "arc-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "veil-studio": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "meridian-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "still-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "nocturne-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "drape-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "arc-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "veil-look": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "wool": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "leather": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  },
+  "silk": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      1024
+    ],
+    "placeholder": true
+  }
+}
