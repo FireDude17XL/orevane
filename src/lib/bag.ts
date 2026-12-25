@@ -6,18 +6,25 @@ export const MAX_QTY = 9
 
 function parse(raw: unknown): Line[] {
   if (!Array.isArray(raw)) return []
-  return raw.filter((l): l is Line => {
+  const lines: Line[] = []
+  for (const l of raw) {
     const p = findProduct(l?.slug)
-    return !!p && (p.colours.length ? p.colours.some((c) => c.name === l.colour) : l.colour === '') && p.sizes.includes(l.size) &&
-      Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= MAX_QTY
-  })
+    if (!p || !p.sizes.includes(l.size) || !Number.isInteger(l.qty) || l.qty < 1 || l.qty > MAX_QTY) continue
+    // Bags saved when pieces had several colors move to the photographed one.
+    const colour = p.colour?.name ?? ''
+    const twin = lines.find((x) => x.slug === l.slug && x.size === l.size)
+    if (twin) twin.qty = Math.min(MAX_QTY, twin.qty + l.qty)
+    else lines.push({ slug: l.slug, colour, size: l.size, qty: l.qty })
+  }
+  return lines
 }
 
 const store = createStore<Line[]>('orevane:bag', [], parse)
 export const useBag = store.use
 const same = (a: Line, b: Omit<Line, 'qty'>) => a.slug === b.slug && a.colour === b.colour && a.size === b.size
 
-export function addToBag(item: Omit<Line, 'qty'>) {
+export function addToBag(product: Product, size: string) {
+  const item = { slug: product.slug, colour: product.colour?.name ?? '', size }
   const lines = store.get()
   store.set(
     lines.some((l) => same(l, item))

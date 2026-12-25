@@ -9,7 +9,7 @@ export function Header({ onBag }: { onBag: () => void }) {
   const [menu, setMenu] = useState(false)
   const [atTop, setAtTop] = useState(true)
   const count = bagCount(useBag())
-  const overImage = path === '/' || path === '/maison/' || path === '/lookbook/'
+  const overImage = path === '/' || path === '/maison/' || path === '/lookbook/' || path === '/parfums/'
 
   useEffect(() => {
     const on = () => setAtTop(window.scrollY < window.innerHeight * 0.6)
@@ -31,6 +31,8 @@ export function Header({ onBag }: { onBag: () => void }) {
       </Link>
       <nav className="site-nav" aria-label="Main">
         <Link to="/collection/" aria-current={here('/collection/')}>Collection</Link>
+        <Link to="/parfums/" aria-current={here('/parfums/')}>Fragrance</Link>
+        <Link to="/lookbook/" aria-current={here('/lookbook/')}>Lookbook</Link>
         <Link to="/maison/" aria-current={here('/maison/')}>Maison</Link>
       </nav>
       <button className="text-button bag-button" aria-haspopup="dialog" aria-label={bagLabel} onClick={onBag}>Bag{count > 0 && <span className="bag-count">{count}</span>}</button>
@@ -42,6 +44,7 @@ export function Header({ onBag }: { onBag: () => void }) {
         </header>
         <nav className="menu-links" aria-label="Mobile">
           <Link to="/collection/" onClick={close}>Collection</Link>
+          <Link to="/parfums/" onClick={close}>Fragrance</Link>
           <Link to="/lookbook/" onClick={close}>Lookbook</Link>
           <Link to="/maison/" onClick={close}>Maison</Link>
           <button onClick={() => { close(); onBag() }}>Bag{count > 0 && ` (${count})`}</button>

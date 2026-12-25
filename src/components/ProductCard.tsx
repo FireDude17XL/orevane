@@ -1,4 +1,4 @@
-import { formatPrice, type Product } from '../data/products'
+import { formatPrice, late, studio, type Product } from '../data/products'
 import { Link } from '../lib/router'
 import { Picture } from './Picture'
 import { Reveal } from './Reveal'
@@ -9,8 +9,8 @@ export function ProductCard({ product: p, sizes, eager }: { product: Product; si
     <Link to={`/collection/${p.slug}/`} className="card">
       <Reveal>
         <div className="card-frame">
-          <Picture id={p.studio} alt={p.alt} sizes={sizes} eager={eager} />
-          <Picture id={p.late} alt="" sizes={sizes} className="card-late" />
+          <Picture id={studio(p)} alt={p.alt} sizes={sizes} eager={eager} />
+          <Picture id={late(p)} alt="" sizes={sizes} className="card-late" />
         </div>
       </Reveal>
       <div className="card-text">

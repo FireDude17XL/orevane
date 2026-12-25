@@ -1,90 +1,97 @@
-import { useRef, useState } from 'react'
-import { Picture } from '../components/Picture'
+import { useEffect, useRef, useState } from 'react'
+import { Gallery } from '../components/Gallery'
+import { NotePlate } from '../components/NotePlate'
 import { ProductCard } from '../components/ProductCard'
-import { formatPrice, products, type Product } from '../data/products'
+import { formatPrice, products, views, type Product } from '../data/products'
 import { addToBag } from '../lib/bag'
+import { stillMotion } from '../lib/media'
 import { Link } from '../lib/router'
 
-export function ProductPage({ product: p, onAdded }: { product: Product; onAdded: () => void }) {
-  const [colour, setColour] = useState(p.colours[0]?.name ?? '')
-  const [size, setSize] = useState(p.sizes.length === 1 ? p.sizes[0] : '')
+export function ProductPage({ product: p, onAdded }: { product: Product; onAdded: (slug: string) => void }) {
+  const single = p.sizes.length === 1
+  const [size, setSize] = useState(single ? p.sizes[0] : '')
   const [missing, setMissing] = useState(false)
-  const sizeRef = useRef<HTMLFieldSetElement>(null)
-  const at = products.indexOf(p)
-  const next = [1, 2, 3].map((n) => products[(at + n) % products.length])
+  const [away, setAway] = useState(false)
+  const sizes = useRef<HTMLFieldSetElement>(null)
+  const main = useRef<HTMLButtonElement>(null)
+  const others = products.filter((x) => x !== p)
+  const related = [...others.filter((x) => x.category === p.category), ...others.slice(products.indexOf(p)), ...others].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)
+
+  // The compact bar takes over once the main button has scrolled off the top. The margin
+  // counts everything below the screen as visible, so a fast jump past the button still registers.
+  useEffect(() => {
+    if (!main.current) return
+    const io = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { rootMargin: '0px 0px 100000px 0px' })
+    io.observe(main.current)
+    return () => io.disconnect()
+  }, [])
 
   const add = () => {
     if (!size) {
       setMissing(true)
-      sizeRef.current?.querySelector('input')?.focus()
+      sizes.current?.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'instant' : 'smooth' })
+      sizes.current?.querySelector('input')?.focus({ preventScroll: true })
       return
     }
-    addToBag({ slug: p.slug, colour, size })
-    onAdded()
+    addToBag(p, size)
+    onAdded(p.slug)
   }
 
   return (
     <div className="ground">
       <article className="product">
-        <div className="product-images">
-          <Picture id={p.studio} alt={p.alt} sizes="(max-width: 900px) 100vw, 58vw" eager />
-          <Picture id={p.late} alt={`${p.name} after dark`} sizes="(max-width: 1000px) 88vw, 58vw" />
-          {p.detail && <Picture id={p.detail} alt={p.detailAlt ?? ''} sizes="(max-width: 1000px) 88vw, 58vw" />}
-        </div>
+        <Gallery views={views(p)} name={p.name} />
         <div className="product-info">
-          <div className="product-sticky">
-            <p className="crumb"><Link to="/collection/">Collection</Link> / <Link to={`/collection/?category=${encodeURIComponent(p.category)}`}>{p.category}</Link></p>
-            <h1 tabIndex={-1}>{p.name}</h1>
-            <p className="price">{formatPrice(p.price)}</p>
-            <p className="product-text">{p.description}</p>
+          <p className="crumb"><Link to="/collection/">Collection</Link> / {p.scent ? <Link to="/parfums/">Fragrance</Link> : <Link to={`/collection/?category=${encodeURIComponent(p.category)}`}>{p.category}</Link>}</p>
+          <h1 tabIndex={-1}>{p.name}</h1>
+          <p className="price">{formatPrice(p.price)}{p.scent && <span>Eau de parfum, 100 ml</span>}</p>
+          <p className="product-line">{p.line}</p>
+          <p className="product-text">{p.description}</p>
 
-            {p.colours.length > 0 && <fieldset className="colours">
-              <legend>Color: {colour}</legend>
-              {p.colours.map((c) => (
-                <label key={c.name} title={c.name}>
-                  <input type="radio" name="colour" value={c.name} checked={colour === c.name} onChange={() => setColour(c.name)} />
-                  <span style={{ background: c.hex }} /><b className="visually-hidden">{c.name}</b>
+          {p.scent && (
+            <ul className="product-notes" aria-label="Scent notes">
+              {p.materials.map((n) => <li key={n}><NotePlate note={n} />{n}</li>)}
+            </ul>
+          )}
+
+          {p.colour && <p className="colour"><i style={{ background: p.colour.hex }} />{p.colour.name}</p>}
+
+          {!single && (
+            <fieldset className="sizes" ref={sizes} aria-describedby={missing ? 'size-error' : undefined}>
+              <legend><span>Size (EU)</span><span>{size || 'Not chosen'}</span></legend>
+              {p.sizes.map((s) => (
+                <label key={s}>
+                  <input type="radio" name="size" value={s} checked={size === s} onChange={() => { setSize(s); setMissing(false) }} />
+                  <span>{s}</span>
                 </label>
               ))}
-              {colour !== p.colours[0].name && <p className="note" role="status">Photographed in {p.colours[0].name}.</p>}
-            </fieldset>}
+              {missing && <p className="note error" id="size-error" role="alert">Choose a size to add this piece.</p>}
+            </fieldset>
+          )}
 
-            {p.sizes.length > 1 ? (
-              <fieldset className="sizes" ref={sizeRef} aria-describedby={missing ? 'size-error' : undefined}>
-                <legend>Size (EU)</legend>
-                {p.sizes.map((s) => (
-                  <label key={s}>
-                    <input type="radio" name="size" value={s} checked={size === s} onChange={() => { setSize(s); setMissing(false) }} />
-                    <span>{s}</span>
-                  </label>
-                ))}
-                {missing && <p className="note error" id="size-error" role="alert">Choose a size to add this piece.</p>}
-              </fieldset>
-            ) : <p className="one-size">{p.sizes[0]}</p>}
+          <button className="button button-full" ref={main} onClick={add}>Add to bag</button>
+          <p className="note">A fictional piece. Nothing is sold or shipped.</p>
 
-            <button className="button button-full" onClick={add}>Add to bag</button>
-            <p className="note">A fictional piece. Nothing is sold or shipped.</p>
-
-            <details open>
-              <summary>{p.category === 'Fragrance' ? 'Notes' : 'Materials'}</summary>
-              <ul>{p.materials.map((m) => <li key={m}>{m}</li>)}</ul>
-            </details>
-            <details>
-              <summary>{p.category === 'Leather goods' ? 'Dimensions' : p.category === 'Fragrance' ? 'The bottle' : 'Fit'}</summary>
-              <p>{p.fit}</p>
-            </details>
+          <div className="folds">
+            {!p.scent && <details open><summary>Materials</summary><ul>{p.materials.map((m) => <li key={m}>{m}</li>)}</ul></details>}
+            {p.scent && <details open><summary>Character</summary><p>{p.scent.character}. {p.scent.mood}</p></details>}
+            <details><summary>{p.scent ? 'The bottle' : p.category === 'Leather goods' ? 'Dimensions' : 'Fit'}</summary><p>{p.fit}</p></details>
           </div>
         </div>
       </article>
+
       <section className="next" aria-labelledby="next-title">
         <div className="section-head">
           <h2 id="next-title">Also in Blue Hour</h2>
           <Link to="/collection/" className="arrow-link">See all nine pieces</Link>
         </div>
-        <div className="grid grid-3">
-          {next.map((n) => <ProductCard key={n.slug} product={n} sizes="(max-width: 700px) 46vw, 31vw" />)}
-        </div>
+        <div className="grid">{related.map((n) => <ProductCard key={n.slug} product={n} sizes="(max-width: 700px) 46vw, 31vw" />)}</div>
       </section>
+
+      <div className={`buy-bar ${away ? 'is-on' : ''}`} inert={!away}>
+        <p><span>{p.name}</span><span>{formatPrice(p.price)}{!single && `, ${size ? `size ${size}` : 'no size yet'}`}</span></p>
+        <button className="button" onClick={add}>{size ? 'Add to bag' : 'Choose size'}</button>
+      </div>
     </div>
   )
 }

@@ -8,7 +8,7 @@ const store = createStore<number>('orevane:hour', DEFAULT_MINUTE, (raw) => (type
 
 export type Phase = 'light' | 'dusk' | 'blue' | 'dark'
 export const phaseOf = (m: number): Phase => (m < 22 ? 'light' : m < 38 ? 'dusk' : m < 52 ? 'blue' : 'dark')
-export const phaseName: Record<Phase, string> = { light: 'Last light', dusk: 'Dusk', blue: 'Blue hour', dark: 'Dark' }
+export const phaseName: Record<Phase, string> = { light: 'Last light', dusk: 'Dusk', blue: 'Blue hour', dark: 'After dark' }
 export const clock = (m: number) => (Math.round(m) >= 60 ? '18:00' : `17:${String(Math.round(m)).padStart(2, '0')}`)
 
 function apply() {

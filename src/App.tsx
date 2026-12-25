@@ -9,16 +9,19 @@ import { Home } from './pages/Home'
 import { Lookbook } from './pages/Lookbook'
 import { Maison } from './pages/Maison'
 import { NotFound } from './pages/NotFound'
+import { Parfums } from './pages/Parfums'
 import { ProductPage } from './pages/ProductPage'
 
 export function App() {
   const { path } = useLocation()
   const [bag, setBag] = useState(false)
-  const openBag = () => setBag(true)
+  const [added, setAdded] = useState<string>()
+  const openBag = () => { setAdded(undefined); setBag(true) }
+  const onAdded = (slug: string) => { setAdded(slug); setBag(true) }
   const first = useRef(true)
   const product = findProduct(path.match(/^\/collection\/([^/]+)\/$/)?.[1] ?? '')
 
-  const titles: Record<string, string> = { '/': 'OREVANE | Silence has presence', '/collection/': 'Blue Hour collection | OREVANE', '/maison/': 'Maison | OREVANE', '/lookbook/': 'Lookbook | OREVANE' }
+  const titles: Record<string, string> = { '/': 'OREVANE | Silence has presence', '/collection/': 'Blue Hour collection | OREVANE', '/maison/': 'Maison | OREVANE', '/lookbook/': 'Lookbook | OREVANE', '/parfums/': 'Parfums | OREVANE' }
   const title = product ? `${product.name} | OREVANE` : (titles[path] ?? 'Page not found | OREVANE')
 
   useEffect(() => { document.title = title }, [title])
@@ -36,11 +39,12 @@ export function App() {
           : path === '/collection/' ? <Collection />
           : path === '/lookbook/' ? <Lookbook />
           : path === '/maison/' ? <Maison />
-          : product ? <ProductPage key={product.slug} product={product} onAdded={openBag} />
+          : path === '/parfums/' ? <Parfums onAdded={onAdded} />
+          : product ? <ProductPage key={product.slug} product={product} onAdded={onAdded} />
           : <NotFound />}
       </main>
       <Footer onBag={openBag} />
-      <Bag open={bag} onClose={() => setBag(false)} />
+      <Bag open={bag} added={added} onClose={() => setBag(false)} />
     </>
   )
 }

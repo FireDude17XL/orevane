@@ -1,6 +1,6 @@
 import { Picture } from '../components/Picture'
 import { Reveal } from '../components/Reveal'
-import type { ShotId } from '../data/images'
+import { campaign, type ShotId } from '../data/images'
 import { Link } from '../lib/router'
 
 const materials: { shot: ShotId; name: string; text: string; alt: string }[] = [
@@ -13,7 +13,7 @@ export function Maison() {
   return (
     <>
       <section className="maison-hero night" aria-labelledby="maison-title">
-        <Picture id="jacket-wide" alt="The Still Jacket suspended against a bare blue-grey wall" sizes="100vw" eager />
+        <Picture id={campaign('maison') ?? 'jacket-wide'} alt="The Still Jacket suspended against a bare blue-grey wall" sizes="100vw" eager />
         <h1 id="maison-title" tabIndex={-1}>A house for the quiet part of the day</h1>
       </section>
 
@@ -38,7 +38,7 @@ export function Maison() {
       </section>
 
       <section className="maison-end night" aria-labelledby="end-title">
-        <Reveal className="maison-end-image"><Picture id="meridian-coat-late" alt="The Meridian Coat after dark, its outline picked out in blue light" sizes="(max-width: 900px) 100vw, 42vw" /></Reveal>
+        <Reveal className="maison-end-image"><Picture id={campaign('look-coat') ?? 'meridian-coat-late'} alt="The Meridian Coat after dark, its outline picked out in blue light" sizes="(max-width: 900px) 100vw, 42vw" /></Reveal>
         <div>
           <h2 id="end-title">Seen best as the light goes</h2>
           <p>Nine frames, from five o’clock to six.</p>

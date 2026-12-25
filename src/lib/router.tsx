@@ -1,4 +1,6 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { flushSync } from 'react-dom'
+import { stillMotion } from './media'
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const listeners = new Set<() => void>()
@@ -23,9 +25,14 @@ export const href = (to: string) => base + to
 
 export function navigate(to: string, { replace = false } = {}) {
   const samePage = to.split('?')[0] === current().split('?')[0]
-  history[replace ? 'replaceState' : 'pushState'](null, '', href(to))
-  emit()
-  if (!samePage) window.scrollTo({ top: 0, behavior: 'instant' })
+  const move = () => {
+    history[replace ? 'replaceState' : 'pushState'](null, '', href(to))
+    flushSync(emit)
+    if (!samePage) window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  // The next page opens through the O of the monogram. Browsers without view transitions just change page.
+  if (samePage || !document.startViewTransition || stillMotion()) move()
+  else document.startViewTransition(move)
 }
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }

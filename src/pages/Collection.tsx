@@ -23,7 +23,7 @@ export function Collection() {
         ))}
       </div>
       <p className="visually-hidden" role="status">{shown.length} {shown.length === 1 ? 'piece' : 'pieces'} shown</p>
-      <div className={`grid grid-${Math.min(shown.length, 3)}`}>
+      <div className="grid">
         {shown.map((p, i) => <ProductCard key={p.slug} product={p} sizes="(max-width: 700px) 46vw, 31vw" eager={i < 3} />)}
       </div>
     </div>

@@ -1,10 +1,38 @@
 {
+  "arc-trousers-detail": {
+    "width": 738,
+    "height": 922,
+    "widths": [
+      420,
+      738
+    ]
+  },
   "arc-trousers-late": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "arc-trousers-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "arc-trousers-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
     ]
   },
   "arc-trousers-studio": {
@@ -19,25 +47,28 @@
     "width": 2103,
     "height": 1402,
     "widths": [
+      560,
       900,
-      1500,
+      1400,
       2103
-    ]
-  },
-  "coat-detail": {
-    "width": 600,
-    "height": 750,
-    "widths": [
-      600
     ]
   },
   "coat-wide": {
     "width": 2103,
     "height": 1402,
     "widths": [
+      560,
       900,
-      1500,
+      1400,
       2103
+    ]
+  },
+  "cologne-blue-hour-detail": {
+    "width": 900,
+    "height": 1125,
+    "widths": [
+      420,
+      900
     ]
   },
   "cologne-blue-hour-late": {
@@ -48,12 +79,40 @@
       1122
     ]
   },
+  "cologne-blue-hour-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "cologne-blue-hour-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "cologne-blue-hour-studio": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "cologne-glacial-detail": {
+    "width": 900,
+    "height": 1125,
+    "widths": [
+      420,
+      900
     ]
   },
   "cologne-glacial-late": {
@@ -64,12 +123,40 @@
       1122
     ]
   },
+  "cologne-glacial-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "cologne-glacial-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "cologne-glacial-studio": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "cologne-nocturne-detail": {
+    "width": 900,
+    "height": 1125,
+    "widths": [
+      420,
+      900
     ]
   },
   "cologne-nocturne-late": {
@@ -80,6 +167,26 @@
       1122
     ]
   },
+  "cologne-nocturne-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "cologne-nocturne-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "cologne-nocturne-studio": {
     "width": 1122,
     "height": 1402,
@@ -88,12 +195,40 @@
       1122
     ]
   },
+  "drape-shirt-detail": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      560,
+      1080
+    ]
+  },
   "drape-shirt-late": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "drape-shirt-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "drape-shirt-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
     ]
   },
   "drape-shirt-studio": {
@@ -108,16 +243,26 @@
     "width": 2103,
     "height": 1402,
     "widths": [
+      560,
       900,
-      1500,
+      1400,
       2103
     ]
   },
   "leather": {
-    "width": 580,
-    "height": 580,
+    "width": 1044,
+    "height": 1044,
     "widths": [
-      580
+      560,
+      1044
+    ]
+  },
+  "meridian-coat-detail": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      560,
+      1080
     ]
   },
   "meridian-coat-late": {
@@ -128,12 +273,40 @@
       1122
     ]
   },
+  "meridian-coat-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "meridian-coat-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "meridian-coat-studio": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "nocturne-bag-detail": {
+    "width": 828,
+    "height": 1035,
+    "widths": [
+      420,
+      828
     ]
   },
   "nocturne-bag-late": {
@@ -144,6 +317,26 @@
       1122
     ]
   },
+  "nocturne-bag-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "nocturne-bag-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "nocturne-bag-studio": {
     "width": 1122,
     "height": 1402,
@@ -152,18 +345,20 @@
       1122
     ]
   },
-  "shirt-detail": {
-    "width": 680,
-    "height": 850,
+  "silk": {
+    "width": 720,
+    "height": 720,
     "widths": [
-      680
+      420,
+      720
     ]
   },
-  "silk": {
-    "width": 400,
-    "height": 400,
+  "still-jacket-detail": {
+    "width": 792,
+    "height": 990,
     "widths": [
-      400
+      420,
+      792
     ]
   },
   "still-jacket-late": {
@@ -174,6 +369,26 @@
       1122
     ]
   },
+  "still-jacket-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "still-jacket-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
   "still-jacket-studio": {
     "width": 1122,
     "height": 1402,
@@ -182,12 +397,40 @@
       1122
     ]
   },
+  "veil-boot-detail": {
+    "width": 828,
+    "height": 1035,
+    "widths": [
+      420,
+      828
+    ]
+  },
   "veil-boot-late": {
     "width": 1122,
     "height": 1402,
     "widths": [
       560,
       1122
+    ]
+  },
+  "veil-boot-square": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
+    ]
+  },
+  "veil-boot-square-late": {
+    "width": 1402,
+    "height": 1402,
+    "widths": [
+      560,
+      900,
+      1400,
+      1402
     ]
   },
   "veil-boot-studio": {
@@ -199,10 +442,11 @@
     ]
   },
   "wool": {
-    "width": 420,
-    "height": 420,
+    "width": 756,
+    "height": 756,
     "widths": [
-      420
+      420,
+      756
     ]
   }
 }

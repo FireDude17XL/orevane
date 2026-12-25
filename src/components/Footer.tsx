@@ -19,6 +19,7 @@ export function Footer({ onBag }: { onBag: () => void }) {
         <nav aria-label="House">
           <h2>House</h2>
           <ul>
+            <li><Link to="/parfums/">Parfums</Link></li>
             <li><Link to="/maison/">Maison</Link></li>
             <li><Link to="/lookbook/">Lookbook</Link></li>
             <li><button className="text-button" onClick={onBag}>Your bag</button></li>

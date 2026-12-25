@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { findProduct, formatPrice } from '../data/products'
+import { findProduct, formatPrice, studio } from '../data/products'
 import { bagCount, MAX_QTY, type Line, removeLine, setQty, subtotal, useBag } from '../lib/bag'
 import { Link } from '../lib/router'
 import { Dialog } from './Dialog'
@@ -8,7 +8,7 @@ import { Picture } from './Picture'
 
 const describe = ({ colour, size }: Line) => [colour, /^\d+$/.test(size) ? `size ${size}` : size.replace('One', 'one')].filter(Boolean).join(', ')
 
-export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Bag({ open, added, onClose }: { open: boolean; added?: string; onClose: () => void }) {
   const lines = useBag()
   const [demo, setDemo] = useState(false)
   const count = bagCount(lines)
@@ -19,6 +19,7 @@ export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
         <h2>Your bag</h2>
         <button className="text-button" onClick={close}>Close</button>
       </header>
+      {added && lines.some((l) => l.slug === added) && <p className="bag-added" role="status">{findProduct(added)?.name} is in your bag.</p>}
       <p className="visually-hidden" role="status">{count === 0 ? 'Your bag is empty' : `${count} ${count === 1 ? 'piece' : 'pieces'} in your bag, subtotal ${formatPrice(subtotal(lines))}`}</p>
       {lines.length === 0 ? (
         <div className="bag-empty">
@@ -36,7 +37,7 @@ export function Bag({ open, onClose }: { open: boolean; onClose: () => void }) {
               return (
                 <li key={`${l.slug}|${l.colour}|${l.size}`} className="bag-line">
                   <Link to={`/collection/${p.slug}/`} onClick={close} tabIndex={-1} aria-hidden="true">
-                    <Picture id={p.studio} alt="" sizes="96px" />
+                    <Picture id={studio(p)} alt="" sizes="96px" />
                   </Link>
                   <div>
                     <Link to={`/collection/${p.slug}/`} onClick={close} className="bag-name">{p.name}</Link>

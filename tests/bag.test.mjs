@@ -15,10 +15,9 @@ test('size is required, then the piece is added, changed, kept and removed', asy
   assert.equal(await bag(p).isVisible(), false)
 
   await p.getByLabel('38').check()
-  await p.getByLabel('Slate').check()
   await p.getByRole('button', { name: 'Add to bag' }).click()
   await bag(p).waitFor()
-  assert.match(await bag(p).innerText(), /Slate, size 38/)
+  assert.match(await bag(p).innerText(), /Midnight, size 38/)
   const total = () => p.locator('.bag-total span').last().innerText()
   assert.equal(await total(), '$2,890')
   await p.getByRole('button', { name: 'One more' }).click()
@@ -47,10 +46,20 @@ test('subtotal spans several pieces, options stay separate, quantity stops at ni
   for (let i = 0; i < 8; i++) await p.getByRole('button', { name: 'One more' }).click()
   assert.ok(await p.getByRole('button', { name: 'One more' }).isDisabled())
   await p.keyboard.press('Escape')
-  await p.getByLabel('Midnight').check()
-  await p.getByRole('button', { name: 'Add to bag' }).click()
+  await p.goto(`${site.origin}parfums/`)
+  await p.getByRole('button', { name: 'Add Glacial to bag' }).click()
+  assert.match(await bag(p).innerText(), /Glacial is in your bag/)
   assert.equal(await p.locator('.bag-line').count(), 2)
-  assert.equal(await p.locator('.bag-total span').last().innerText(), '$14,800')
+  assert.equal(await p.locator('.bag-total span').last().innerText(), '$13,505')
+})
+
+test('bags saved with a retired color keep their pieces', async () => {
+  const p = await site.page()
+  await p.goto(site.origin)
+  await p.evaluate(() => localStorage.setItem('orevane:bag', JSON.stringify([{ slug: 'meridian-coat', colour: 'Slate', size: '38', qty: 1 }, { slug: 'meridian-coat', colour: 'Midnight', size: '38', qty: 2 }])))
+  await p.reload()
+  await p.getByRole('button', { name: 'Bag, 3 pieces' }).click()
+  assert.equal(await p.locator('.bag-line').count(), 1)
 })
 
 test('damaged saved data does not break the site', async () => {

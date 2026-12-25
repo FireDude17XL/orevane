@@ -5,9 +5,9 @@ import { open } from './browser.mjs'
 let site
 before(async () => { site = await open() })
 after(() => site.close())
-const routes = ['', 'collection/', 'collection/still-jacket/', 'collection/nocturne-bag/', 'collection/cologne-glacial/', 'lookbook/', 'maison/']
+const routes = ['', 'collection/', 'collection/still-jacket/', 'collection/nocturne-bag/', 'collection/cologne-glacial/', 'lookbook/', 'maison/', 'parfums/']
 
-for (const [width, height] of [[1440, 900], [768, 1024], [390, 844], [320, 640]]) {
+for (const [width, height] of [[1440, 900], [768, 1024], [1024, 768], [1920, 1080], [390, 844], [320, 640]]) {
   test(`${width}px: no overflow, broken images, tiny controls or console errors`, async () => {
     const p = await site.page({ viewport: { width, height } })
     for (const route of routes) {
